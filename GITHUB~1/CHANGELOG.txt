@@ -1,0 +1,9 @@
+1.0
+    First public release.
+    - Enemies: spawns (with the 2.1 randomiser's enemy pool built in), random encounters, varied crowds, random lying
+      zombies, random enemy AI (experimental).
+    - Loot and items: loot, world items, shops, Quartermaster, quest rewards, weapon tiers, stats and elemental mods.
+    - Random XP.
+    - Interface colours (random, custom, rainbow) and dialogue from anywhere.
+    - DLC map fix, quick exit, instant loading, extra field of view, DK_ModSettings support.
+    - Export for a friend (experimental, not tested with two players).
