@@ -1,88 +1,63 @@
-# Dying Light Randomiser Mod 2.0
+[README.md](https://github.com/user-attachments/files/36610133/README.md)
+# Dying Light Script Hook Randomiser 1.1
 
-A randomiser for **Dying Light 1** (PC, Steam). It covers enemy spawns, enemy AI, street crowds, loot, shops, Quartermaster stock, weapon rarity, item amounts, quest rewards, interface and world colours, dialogue and subtitles, in Harran and The Following. You set it up in a small mod menu.
+A randomiser for **Dying Light 1** (PC, Steam, game version 1.55) that rolls while you play. A small DLL loads with the game and picks encounters, crowds, loot, shop stock, weapon stats, XP and dialogue fresh each time, instead of once at install. You set it up in a mod menu.
 
-This repository holds the complete source. The mod is plain-text scripts; there are no compiled programs, executables or DLLs. Every file can be opened and read in Notepad.
+It is separate from the script-only Dying Light Randomiser Mod 2.x, and you don't need that mod: its builder is included.
 
-| File | What it is |
+**Players:** download the zip from Releases, unzip it, run `Script Hook Menu.bat`, tick "Install the Script Hook" and your options, press **Apply**. The full guide is in [`README.txt`](README.txt). Back up your save first.
+
+## What's in here
+
+| Path | What it is |
 |---|---|
-| `Randomiser Menu.bat` | A one-line launcher. It opens `Randomiser Menu.ps1` in Windows PowerShell with the console window hidden. |
-| `Randomiser Menu.ps1` | The mod menu, a Windows Forms window. It saves your choices and runs `build.ps1`. |
-| `build.ps1` | Reads the game's own script files from its `.pak` archives, randomises them and writes the mod pak. |
-| `Play (new roll).bat` | Optional. Re-rolls with your saved choices and a new seed, then starts the game through Steam. |
-| `README.txt` | The player guide included in the download. |
-| `CHANGELOG.txt` | What changed in each version. |
-
-Everything runs on PowerShell 5.1 and .NET Framework, which come with Windows 10 and 11. Nothing else is installed or downloaded.
-
-## What the scripts do (and don't do)
-
-**Network:** none. There are no web requests, downloads or uploads. The only URL is `steam://rungameid/239140`, which asks Steam to start Dying Light.
-
-**Reads:**
-- Steam's install path, from the registry (`HKCU\Software\Valve\Steam`, plus the HKLM equivalents).
-- `steamapps\libraryfolders.vdf`, to find which Steam library holds Dying Light.
-- `steamapps\appmanifest_239140.acf`, for the game's language (used by the subtitle and dialogue options).
-- Game archives, opened as zip files:
-  - `DW\Data0.pak`, `DW\Data2.pak` and the language pak (e.g. `DW\DataEn.pak`)
-  - `DW_DLC17\DataDLC17_0.pak` and `DW_DLC17\DataDLC17_2.pak` (The Following)
-  - `DW_DLC49\DataDLC49_0.pak` (Hellraid)
-  - the other DLC folders' `.pak` files, only to find their maps' start files
-- The `.rpack` archives are never opened; the script only checks that they exist.
-
-**Writes:**
-- `Dying Light\DW\Data3.pak`, always. This is the empty slot the game ships for mods. "Remove mod" puts back the game's original 132-byte placeholder, byte for byte.
-- Only when the option that needs it is ticked, because these files outrank `Data3.pak` and can't be overridden from it. Each one is first copied to `<file>.randomiser-backup`. A modded `.pak` also gets a `randomiser_subtitles.txt` marker entry:
-
-  | Option | File edited in place |
-  |---|---|
-  | Shuffle subtitles | The language pak, e.g. `DW\DataEn.pak` |
-  | Shuffle subtitles | The Following's loose subtitle files, `DW_DLC17\Data<language>\Data\Maps\*.bin` |
-  | Dialogue, in The Following | `DW_DLC17\DataDLC17_0.pak` |
-  | Hellraid enemies in The Following too | `DW_DLC17\DataDLC17_2.pak` (one line added to The Following's map start file) |
-
-  Installing with the option off, or pressing "Remove mod", copies the backup back and deletes it. If Steam has replaced a `.pak` since, which shows as the marker being gone, the backup is just deleted.
-- `Dying Light\DW_DLC17\DataDLC17_1.pak`. This is only reset to the game's original placeholder if an old test build had changed it.
-- In the mod's own folder:
-  - `menu-settings.json` (your choices).
-  - `last-launch.log` (the output of the last re-roll).
-  - `Data3.pak`, a copy of the last pak it built. It is built here first, then copied into the game.
-
-**Other actions:**
-- Copies the optional Steam launch option text to the clipboard, when you press that button.
-- Starts Dying Light, but only from "Play (new roll).bat" or the optional Steam launch option.
-
-**Why `-ExecutionPolicy Bypass`:** Windows blocks unsigned PowerShell scripts by default. This flag lets the menu run only for that one PowerShell process, and it changes no system setting.
-
-**Never touched:** saves, game executables, other mods, system settings.
+| `Script Hook Menu.bat` / `.ps1` | The mod menu (Windows PowerShell 5.1, Windows Forms). |
+| `bin\winmm.dll` | The compiled Script Hook, built from `src` with `build.cmd`. |
+| `src\` | The complete C++ and assembly source of the DLL. |
+| `r2\` | Unchanged copies of two scripts from the Randomiser Mod 2.1: the builder that makes `DW\Data3.pak`, and its menu file, which is only read for the enemy list. |
+| `tools\make_*.ps1` | Scripts the menu runs on Apply. They read your own game files and write small lists and paks to `RandomiserHook`. |
+| `tools\check_exports.ps1`, `tools\gen_exports.ps1`, `test\`, `build.cmd` | Only for building the DLL. Not in the player download. |
 
 ## How it works
 
-Dying Light 1 loads loose script files from its `.pak` archives (these are zip files), and `Data3.pak` takes priority over the base game's `Data0.pak`. `build.ps1` does the following:
+- The game loads `winmm.dll` by name. This one sits in the game folder, passes every call on to the real Windows `winmm.dll`, and starts the Script Hook.
+- It checks the game's version first. On anything but 1.55.0 it writes its log and changes nothing.
+- It changes the game only in memory, while it runs. No game program file is edited.
+- Files in `RandomiserHook` are added on top of the game's own with the engine's `fs::add_source`.
+- Each option is a small text file in `RandomiserHook`. No file means the option is off.
 
-1. It extracts the relevant game scripts from your own install. These are spawn presets and pools, enemy presets, street crowds, loot tables, shop stock, item sets, quest rewards, interface and sky colour files, dialogue and subtitles.
-2. It rewrites them with the options you chose:
-   - It replaces the enemy lists that spawn points pick from with randomised lists.
-   - It shuffles loot, shops, rewards, colours, dialogue and enemy AI, using a seed.
-   - For DLC enemies used outside their own maps (Hellraid, The Following's Freaks, the Mother, the ghost, the big military viral), it adds the DLC's archive to the maps' start files with the game's own `CrossLevelPack` line, and copies in the DLC's preset and AI files.
-3. It writes the changed copies into `Data3.pak`, plus a `randomiser_settings.txt` that records the settings and seed used.
+## What it does and doesn't do
 
-**Precompiled AI data.** Harran only reads enemy AI presets in a precompiled binary form (`.dat`). For The Following's enemies that have no Harran `.dat`, `build.ps1` contains small precompiled files made from the game's own `.scr` scripts. For the Freaks of Nature it holds a text table of differences, applied at install to the base game's own `.dat` files. For the Mother and the human ghost it holds complete `.dat` files as base64 text. All of them contain only AI parameters and animation names.
+**Network:** none. There are no web requests, downloads or uploads.
 
-No game files are included in this repository or the download. Everything is generated from the player's own installation when they press Install.
+**Reads:** Steam's install path from the registry, `libraryfolders.vdf`, `appmanifest_239140.acf` (game language), and the game's and DLCs' `.pak` files.
 
-## Install (players)
+**Writes in the game folder:**
+- `winmm.dll` and the `RandomiserHook` folder
+- `DW\Data3.pak`, only for spawn options and random interface colours. Another mod's `Data3.pak` is left alone.
+- `DW_DLC17\DataDLC17_2.pak`, only with "Hellraid enemies in The Following too". The original is kept as `*.randomiser-backup` and restored when the option is turned off.
+- `DW_DLC17\DataDLC17_1.pak` is reset to the game's original placeholder if something changed it.
+- `randomiser_hook.log`, `randomiser_items.txt`, and `randomiser_crash_<date>.log` after a crash. These stay on your PC.
 
-1. Download and unzip anywhere. Close Dying Light.
-2. Double-click `Randomiser Menu.bat`.
-3. Check that the game folder is right (it's detected from Steam). Tick your options, then press **Install**.
-4. To uninstall, press **Remove mod (vanilla)**, or verify the game files in Steam.
+**Writes in its own folder:** `hook-menu-settings.json` (your choices).
 
-See `README.txt` for the full guide and the list of options.
+**Saves:** save files are not edited. Items and XP you get in game are saved by the game as usual.
 
-## Notes
+**Why `-ExecutionPolicy Bypass`:** Windows blocks unsigned PowerShell scripts by default. The flag applies only to the menu's own PowerShell process and changes no system setting.
 
-- With Hellraid enemies or the "in Harran" Following options on, the Prison map and the Be the Zombie tutorial crash.
-- Street crowds made of special infected can glitch or crash. The confirmed stable crowds are vanilla Biters, Virals and Left 4 Dead runners.
-- Options marked (Experimental) are the least tested.
-- Only tested in single player.
+No game files are included. Everything is made from the player's own installation.
+
+## Building
+
+Needs Visual Studio Build Tools 2022 (C++ x64). Run `build.cmd`. It builds `bin\winmm.dll`, compares its export table with the Windows `winmm.dll`, and runs a small test program.
+
+## Known problems
+
+- With the DLC map fix on, going back to the main menu from the Slums, Old Town or another Harran map can crash the game. Quit to the desktop instead.
+- The game can crash while it is closing.
+- Only tested in single player. The options don't turn themselves off online. "Export" (for co-op) has not been tested with two players.
+- Antivirus programs may warn about the DLL because it is unsigned.
+
+## Credits
+
+DK05 for DK_ModSettings (`src\dk_modsettings.h` is its public header), and the author of the "instant loading" mod, whose one-byte change the Instant loading option repeats. Unofficial fan mod, not connected to Techland.
