@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/36610133/README.md)
-# Dying Light Script Hook Randomiser 1.1
+# Dying Light Script Hook Randomiser 1.0
 
 A randomiser for **Dying Light 1** (PC, Steam, game version 1.55) that rolls while you play. A small DLL loads with the game and picks encounters, crowds, loot, shop stock, weapon stats, XP and dialogue fresh each time, instead of once at install. You set it up in a mod menu.
 
