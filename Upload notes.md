@@ -1,19 +1,21 @@
-# Upload notes (for you, not part of the download)
+# Script Hook Randomiser 1.2 beta
 
-## Nexus
+## Nexus changelog
 
-1. Make a new mod page (or a new file on your existing page) and upload `Dying-Light-Script-Hook-Randomiser-1.0.zip` as the main file, version **1.0**.
-2. Paste the description below. Put your GitHub link where it says YOUR GITHUB LINK.
-3. If Nexus asks about the DLL, send them the GitHub link. The README there lists everything the mod reads and writes.
-4. Check Nexus' rules on labelling AI-assisted mods: this one was written with Claude.
+```
+BETA: works in game, but the new options need more testing. Back up your save first.
+Random looks (experimental, suggested by ThorNordBjorn): bandits, survivors, virals and zombies get a random outfit and face each time one spawns. "Any model (wild)" gives anyone any body, even a Demolisher's or a Volatile's.
+"+ quest givers and cutscenes": story characters and cutscene actors get random models too.
+Random NPC weapons (experimental, suggested by fellowbeing): enemies and NPCs carry a random weapon each time one spawns. "+ any melee weapon in the game" adds the player's own melee weapons.
+Crowd zombie selection: pick exactly which zombies can appear in varied crowds.
+To update: close the game, unzip to a new folder, open its menu and press Apply. Your options stay ticked.
+```
 
-Screenshots worth adding: the menu's Enemies tab, a varied crowd, the rainbow UI, a random shop, a weapon with wild stats.
-
-### Short summary
+## Nexus short summary
 
 Randomises enemies, loot, shops, weapons, XP and dialogue while you play. Set up in a simple menu. No other mod needed.
 
-### Description (BBCode)
+## Nexus description
 
 ```
 [size=5][b]Script Hook Randomiser[/b][/size]
@@ -23,7 +25,9 @@ A randomiser that rolls [b]while you play[/b]. Encounters, crowds, loot, shops, 
 
 [size=4][b]What it can randomise[/b][/size]
 [list]
-[*][b]Enemies:[/b] noise and viral spawns from a big pool you choose yourself, encounter enemies, street crowds, and the zombies lying in unclaimed safe zones
+[*][b]Enemies:[/b] noise and viral spawns from a big pool you choose yourself, encounter enemies, street crowds, the zombies lying in unclaimed safe zones, and zombies eating bodies (experimental). Includes 13 extra enemies such as a giant Goon, a gas tank viral and a hostile Karim
+[*][b]Looks (1.2 beta):[/b] outfits, faces or whole models of enemies and NPCs, even quest givers and cutscene actors if you want
+[*][b]NPC weapons (1.2 beta):[/b] enemies and NPCs carry random weapons, from their own kind or any melee weapon in the game
 [*][b]Loot:[/b] containers, bodies, items lying around, shops, Quartermaster and quest rewards
 [*][b]Weapons:[/b] tier, level, damage, durability, price and elemental mods
 [*][b]XP:[/b] every gain is multiplied, from mild to wild
@@ -46,7 +50,8 @@ To remove it, press [b]Uninstall...[/b] in the same menu.
 
 [size=4][b]Known problems[/b][/size]
 [list]
-[*]With the DLC map fix on, going back to the main menu from the Slums / Harran crashes the game. Quit to the desktop instead.
+[*]1.2 beta: random looks and NPC weapons are lightly tested, above all in The Following and through whole quest lines. A quest or cutscene could look wrong or get stuck, so keep a save backup.
+[*]With the DLC map fix on, going back to the main menu from the Slums, Old Town or another Harran map can crash the game. Quit to the desktop instead.
 [*]The game can crash while it is closing.
 [*]Only tested in single player. "Export" for playing with a friend is experimental and untested with two players.
 [*]It won't install over another mod's winmm.dll.
@@ -54,23 +59,26 @@ To remove it, press [b]Uninstall...[/b] in the same menu.
 [/list]
 
 [size=4][b]Credits[/b][/size]
-DK05 for DK_ModSettings, and the author of the "instant loading" mod, whose one-byte change that option repeats.
+DK05 for DK_ModSettings, and the author of the "instant loading" mod, whose one-byte change that option repeats. ThorNordBjorn and fellowbeing for suggesting random looks and random NPC weapons.
 ```
 
-## GitHub
-
-1. Make a new repository, for example `dying-light-script-hook-randomiser`.
-2. Upload everything **inside** `GitHub - dying-light-script-hook-randomiser`.
-3. Releases > Draft a new release, tag `v1.0`, attach the same zip, and paste this:
+## GitHub release
 
 ```
-## Dying Light Script Hook Randomiser 1.0
+## Dying Light Script Hook Randomiser 1.2 beta
 
-**Download:** `Dying-Light-Script-Hook-Randomiser-1.0.zip` below. Back up your save, unzip anywhere, run `Script Hook Menu.bat`, tick your options, press Apply.
+**This is a beta.** It works in game, but the new options need more testing. Back up your save first.
 
-First public release. Randomises enemies, loot, shops, weapons, XP, dialogue and interface colours while you play. The original Randomiser Mod is not needed.
+**Download:** `Dying-Light-Script-Hook-Randomiser-1.2-beta.zip` below. Unzip anywhere, run `Script Hook Menu.bat`, tick your options, press Apply.
 
-For Dying Light 1 on Steam, version 1.55. Known problems are in `README.txt`.
+**New in 1.2 beta**
+- Random looks (experimental): random outfits and faces, or any model at all, with an extra option for quest givers and cutscenes. Suggested by ThorNordBjorn.
+- Random NPC weapons (experimental), with an option for any melee weapon in the game. Suggested by fellowbeing.
+- Crowd zombie selection: pick which zombies can appear in varied crowds
 
-SHA-256 of `bin\winmm.dll`: CCE9D5BD91AC7230B1145CD45B0A7096A61C3153277CD5B0D0A6FDD350C69BBD
+**Updating from 1.0 or 1.1:** unzip to a new folder, open its menu and press Apply. Your options stay ticked.
+
+For Dying Light 1 on Steam, version 1.55. The original Randomiser Mod is not needed. Known problems are in `README.txt`.
+
+SHA-256 of `bin\winmm.dll`: F7DF8814002464EFC84C9DFB8FD6893B53C1BFF5B9F3AFF2C63F86B6944C07ED
 ```
