@@ -1,11 +1,37 @@
-[README.md](https://github.com/user-attachments/files/36610133/README.md)
-# Dying Light Script Hook Randomiser 1.0
+[README.md](https://github.com/user-attachments/files/36671744/README.md)
+# Dying Light Script Hook Randomiser 1.2 beta
 
 A randomiser for **Dying Light 1** (PC, Steam, game version 1.55) that rolls while you play. A small DLL loads with the game and picks encounters, crowds, loot, shop stock, weapon stats, XP and dialogue fresh each time, instead of once at install. You set it up in a mod menu.
 
 It is separate from the script-only Dying Light Randomiser Mod 2.x, and you don't need that mod: its builder is included.
 
-**Players:** download the zip from Releases, unzip it, run `Script Hook Menu.bat`, tick "Install the Script Hook" and your options, press **Apply**. The full guide is in [`README.txt`](README.txt). Back up your save first.
+## What it can randomise
+
+- **Enemies:** noise and viral spawns from a pool you choose, encounters, street crowds, zombies lying in unclaimed safe zones, and zombies eating bodies (experimental)
+- **Looks (experimental):** random outfits and faces, or any model at all, even for quest givers and cutscene actors
+- **NPC weapons (experimental):** enemies and NPCs carry random weapons, from their own kind or any melee weapon in the game
+- **Loot:** containers, bodies, items lying around, shops, Quartermaster and quest rewards
+- **Weapons:** tier, level, damage, durability, price and elemental mods
+- **XP:** every gain is multiplied by a random number, from mild to wild
+- **Dialogue:** spoken lines are swapped for other recorded lines
+- **Interface:** random, custom or rainbow colours
+
+Extras: instant loading, extra field of view, quick exit, a fix for crashes on the DLC side maps, and in-game settings if you have DK_ModSettings.
+
+## Install
+
+Needs Dying Light 1 on Steam (version 1.55) and Windows 10 or 11. The Following and Hellraid are optional.
+
+1. **Back up your save.** Random items and XP stay in it.
+2. Download the zip from Releases and unzip the whole folder anywhere.
+3. Close the game and run `Script Hook Menu.bat`.
+4. Tick "Install the Script Hook" and the options you want, then press **Apply**.
+
+**Update:** unzip the new version to a new folder, open its menu and press **Apply**. Your options stay ticked.
+
+**Uninstall:** press **Uninstall...** in the same menu.
+
+Every option is explained in [`README.txt`](README.txt), and changes are in [`CHANGELOG.txt`](CHANGELOG.txt).
 
 ## What's in here
 
@@ -53,6 +79,7 @@ Needs Visual Studio Build Tools 2022 (C++ x64). Run `build.cmd`. It builds `bin\
 
 ## Known problems
 
+- This is a beta. Random looks and random NPC weapons are new and lightly tested, above all in The Following and through whole quest lines. A cutscene or quest could look wrong or get stuck, so keep a save backup.
 - With the DLC map fix on, going back to the main menu from the Slums, Old Town or another Harran map can crash the game. Quit to the desktop instead.
 - The game can crash while it is closing.
 - Only tested in single player. The options don't turn themselves off online. "Export" (for co-op) has not been tested with two players.
@@ -60,4 +87,4 @@ Needs Visual Studio Build Tools 2022 (C++ x64). Run `build.cmd`. It builds `bin\
 
 ## Credits
 
-DK05 for DK_ModSettings (`src\dk_modsettings.h` is its public header), and the author of the "instant loading" mod, whose one-byte change the Instant loading option repeats. Unofficial fan mod, not connected to Techland.
+DK05 for DK_ModSettings (`src\dk_modsettings.h` is its public header), and the author of the "instant loading" mod, whose one-byte change the Instant loading option repeats. ThorNordBjorn suggested random looks and fellowbeing suggested random NPC weapons. Unofficial fan mod, not connected to Techland.
